@@ -1,0 +1,215 @@
+/* ==========================================================================
+   RSM.dev — design tokens & base styles
+   Tailwind v4 uses CSS-first config: tokens live in @theme below and
+   become utilities automatically (bg-ink-900, text-neon, font-display …).
+   ========================================================================== */
+
+@import 'tailwindcss';
+
+/* Self-hosted fonts (via @fontsource — no Google Fonts request) */
+@import '@fontsource/chakra-petch/600.css';
+@import '@fontsource/chakra-petch/700.css';
+@import '@fontsource/chakra-petch/700-italic.css';
+@import '@fontsource/rajdhani/500.css';
+@import '@fontsource/rajdhani/600.css';
+@import '@fontsource/rajdhani/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+@theme {
+  /* ---- Colour ---------------------------------------------------------- */
+  --color-ink-950: #030504; /* deepest shadow */
+  --color-ink-900: #05080a; /* page background */
+  --color-ink-800: #0b1210; /* panel fill */
+  --color-ink-700: #111b17; /* raised surface / input */
+  --color-ink-600: #1a2822; /* hairlines, inactive bar track */
+
+  --color-neon: #9dff4a; /* primary accent */
+  --color-neon-strong: #7cff3b; /* hover / active */
+  --color-neon-dim: #4f8a2a; /* muted outlines */
+  --color-neon-faint: rgb(157 255 74 / 0.12); /* fills, tag bg */
+
+  --color-fg: #e8f5e0; /* body text on dark */
+  --color-fg-muted: #a9bba2; /* secondary text */
+  --color-fg-subtle: #6f8268; /* captions, HUD text */
+
+  --color-glitch-red: #ff2bd6; /* RGB-split channels for glitch */
+  --color-glitch-cyan: #2be4ff;
+  --color-danger: #ff5c5c;
+
+  /* ---- Type ------------------------------------------------------------ */
+  --font-display: 'Chakra Petch', 'Rajdhani', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Rajdhani', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-hero: clamp(3rem, 8.5vw, 7.5rem);
+  --text-hero--line-height: 0.92;
+  --text-page: clamp(2.5rem, 6vw, 5.5rem);
+  --text-page--line-height: 0.95;
+
+  --tracking-ticker: 0.32em;
+
+  /* ---- Glow / shadow --------------------------------------------------- */
+  --shadow-neon-sm: 0 0 6px rgb(157 255 74 / 0.35);
+  --shadow-neon: 0 0 10px rgb(157 255 74 / 0.45), 0 0 28px rgb(157 255 74 / 0.18);
+  --shadow-neon-lg: 0 0 14px rgb(157 255 74 / 0.6), 0 0 48px rgb(157 255 74 / 0.28);
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease-cyber: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-blink: blink 1s steps(1, end) infinite;
+  --animate-pulse-dot: pulse-dot 1.8s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-ticker: ticker 40s linear infinite;
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  @keyframes ticker {
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --chamfer: 18px; /* default panel corner cut */
+    --circuit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%239dff4a' stroke-width='1'%3E%3Cpath d='M0 40h60l20 20h60M140 60v40l20 20h80M30 240v-60l20-20h40M90 160h50l20-20V0M200 240v-50l-20-20h-30M240 200h-30'/%3E%3Ccircle cx='140' cy='60' r='2.5'/%3E%3Ccircle cx='90' cy='160' r='2.5'/%3E%3Ccircle cx='200' cy='190' r='2.5'/%3E%3Ccircle cx='60' cy='40' r='2.5'/%3E%3C/svg%3E");
+  }
+
+  html {
+    background: var(--color-ink-900);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 0%, rgb(157 255 74 / 0.05), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 0% 100%, rgb(157 255 74 / 0.04), transparent 60%),
+      linear-gradient(180deg, var(--color-ink-900), #0a100e);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: var(--color-neon);
+    color: var(--color-ink-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-neon);
+    outline-offset: 3px;
+    box-shadow: var(--shadow-neon);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reusable visual primitives (components in step 2 build on these)
+   -------------------------------------------------------------------------- */
+@layer components {
+  /* Fixed background: faint circuit board + grid + scanline noise */
+  .cyber-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .cyber-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      var(--circuit),
+      linear-gradient(rgb(157 255 74 / 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(157 255 74 / 0.035) 1px, transparent 1px);
+    background-size: 240px 240px, 48px 48px, 48px 48px;
+    opacity: 0.55;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 85%);
+  }
+  .cyber-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgb(0 0 0 / 0.18) 0 1px,
+      transparent 1px 3px
+    );
+    mix-blend-mode: multiply;
+  }
+
+  /* Neon heading — use with font-display italic for hero/page titles */
+  .heading-neon {
+    color: var(--color-neon);
+    text-shadow: 0 0 8px rgb(157 255 74 / 0.55), 0 0 26px rgb(157 255 74 / 0.25);
+  }
+
+  /* Blinking underscore after headings: <span class="cursor" aria-hidden="true">_</span> */
+  .cursor {
+    display: inline-block;
+    color: var(--color-neon);
+    animation: var(--animate-blink);
+  }
+
+  /* Chamfered panel shape (cut top-left & bottom-right corners, like the mockups) */
+  .chamfer {
+    clip-path: polygon(
+      var(--chamfer) 0, 100% 0,
+      100% calc(100% - var(--chamfer)),
+      calc(100% - var(--chamfer)) 100%,
+      0 100%, 0 var(--chamfer)
+    );
+  }
+
+  /* Octagon (photo frame) */
+  .octagon {
+    clip-path: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
+  }
+
+  /* Letter-spaced uppercase ticker text */
+  .ticker-text {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-ticker);
+    text-transform: uppercase;
+    color: var(--color-neon);
+  }
+}
+
+@utility text-glow {
+  text-shadow: 0 0 8px rgb(157 255 74 / 0.5);
+}
+@utility box-glow {
+  box-shadow: var(--shadow-neon);
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion: stop CSS loops; JS animations check the same media query.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .cursor { animation: none; }
+}

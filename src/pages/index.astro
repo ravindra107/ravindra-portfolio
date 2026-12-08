@@ -1,0 +1,68 @@
+---
+// TEMPORARY (step 1): design-token preview. Replaced by the real home page in step 3.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site, tickers } from '@/data/site';
+
+const swatches = [
+  ['ink-900', 'bg-ink-900'], ['ink-800', 'bg-ink-800'], ['ink-700', 'bg-ink-700'], ['ink-600', 'bg-ink-600'],
+  ['neon', 'bg-neon'], ['neon-strong', 'bg-neon-strong'], ['neon-dim', 'bg-neon-dim'],
+  ['fg', 'bg-fg'], ['fg-muted', 'bg-fg-muted'], ['fg-subtle', 'bg-fg-subtle'],
+];
+---
+
+<BaseLayout title="Design tokens">
+  <main class="mx-auto max-w-6xl px-6 py-16 space-y-16">
+    <section>
+      <p class="font-mono text-sm text-fg-subtle">// step 1 — design tokens preview</p>
+      <h1 class="heading-neon font-display italic text-hero mt-4">
+        {site.name}
+      </h1>
+      <p class="mt-4 font-sans text-2xl font-semibold text-fg">
+        {site.role} <span class="text-neon">|</span> {site.tagline} <span class="cursor" aria-hidden="true">_</span>
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="heading-neon font-display italic text-page">About me<span class="cursor" aria-hidden="true">_</span></h2>
+      <h3 class="text-3xl text-neon">Section heading (Chakra Petch 700)</h3>
+      <p class="max-w-2xl text-lg text-fg">Body text — Rajdhani 500. Have a project in mind? Let's discuss how we can build something fast, secure, and scalable together.</p>
+      <p class="font-mono text-sm text-neon">&gt; focus: WordPress | WooCommerce | PHP | Laravel | REST API</p>
+    </section>
+
+    <section>
+      <h2 class="mb-4 text-2xl text-neon">Colours</h2>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-5">
+        {swatches.map(([name, cls]) => (
+          <div>
+            <div class={`h-16 border border-ink-600 ${cls}`}></div>
+            <p class="mt-1 font-mono text-xs text-fg-muted">{name}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="grid gap-8 md:grid-cols-2">
+      <div class="chamfer bg-neon p-[2px] shadow-neon">
+        <div class="chamfer h-full bg-ink-800 p-8">
+          <h3 class="text-2xl text-neon">Chamfer panel</h3>
+          <p class="mt-2 text-fg-muted">clip-path primitive. Step 2 adds the SVG neon border + corner brackets.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {['WooCommerce', 'PHP', 'Payment Gateway'].map((t) => (
+              <span class="rounded-md border border-neon/60 bg-neon-faint px-2.5 py-0.5 text-sm font-semibold text-neon">{t}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center justify-center">
+        <div class="octagon size-56 bg-neon p-[3px]">
+          <div class="octagon flex size-full items-center justify-center bg-ink-800 font-mono text-sm text-fg-subtle">octagon</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex items-center gap-3">
+      <span class="ticker-text">{tickers.about.join(' • ')}</span>
+      <span class="size-2 rounded-full bg-neon animate-pulse-dot"></span>
+    </section>
+  </main>
+</BaseLayout>
