@@ -4,6 +4,8 @@
  * Runs on every page load, including View Transition navigations.
  * Step 4 will move the heavier motion to GSAP/Lenis and add sound.
  */
+import { initSound, play } from './sound';
+
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function menu() {
@@ -62,6 +64,7 @@ async function typeTerminal(term: HTMLElement) {
   for (let i = 0; i < spans.length; i++) {
     for (const ch of texts[i]) {
       spans[i].textContent += ch;
+      if (ch !== ' ') play('key');
       await new Promise((r) => setTimeout(r, 18 + Math.random() * 30));
     }
     await new Promise((r) => setTimeout(r, 220));
@@ -135,6 +138,7 @@ function contactForm() {
       if (!res.ok || !json.success) throw new Error(json.message || res.statusText);
       form.reset();
       say('> message sent. I will reply within 24h [OK]', true);
+      play('success');
     } catch (err) {
       say(`> error: ${(err as Error).message || 'network failure'} — try email instead [FAIL]`, false);
     } finally { btn.disabled = false; }
@@ -143,5 +147,5 @@ function contactForm() {
 
 document.addEventListener('astro:page-load', () => {
   document.documentElement.classList.add('js');
-  menu(); observe(); tilt(); contactForm();
+  initSound(); menu(); observe(); tilt(); contactForm();
 });

@@ -1,0 +1,11 @@
+---
+// "SOUND: OFF/ON" toggle with an animated equalizer icon. Behaviour lives in src/scripts/sound.ts.
+interface Props { class?: string; compact?: boolean; }
+const { class: cls = '', compact = false } = Astro.props;
+---
+<button type="button" class:list={['sound-toggle inline-flex items-center gap-2 font-mono text-sm transition-colors', cls]} aria-pressed="false" aria-label="Toggle sound effects" data-sound-toggle>
+  <span class="eq flex h-4 items-end gap-[2px]" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </span>
+  {!compact && <span>SOUND: <span data-sound-label>OFF</span></span>}
+</button>
