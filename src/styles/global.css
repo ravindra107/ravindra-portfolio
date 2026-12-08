@@ -290,6 +290,24 @@
   .photo-tint { position: absolute; inset: 0; background: rgb(var(--accent-rgb)); mask-size: 100% 100%; mix-blend-mode: color; pointer-events: none; }
   :root:not([data-accent]) .photo-tint, [data-accent='green'] .photo-tint { display: none; }
 
+  /* ---- Globe intro (hero photo) ---- */
+  .globe-layer { display: none; background: radial-gradient(circle at 50% 50%, var(--color-ink-800), var(--color-ink-950) 75%); }
+  .js [data-globe-intro] .globe-layer { display: block; }
+  .js [data-globe-intro]:not(.intro-reveal) .photo-reveal { clip-path: inset(0 0 100% 0); }
+  .js [data-globe-intro] .photo-reveal { transition: clip-path 1.1s var(--ease-cyber); clip-path: inset(0 0 0 0); }
+  [data-globe-intro].intro-reveal .globe-layer { opacity: 0; transform: scale(1.35); filter: blur(8px) brightness(1.8); transition: opacity 0.9s ease, transform 1.1s var(--ease-cyber), filter 0.9s ease; }
+  [data-globe-intro].intro-done .globe-layer { display: none; }
+  .photo-scan { position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 5; opacity: 0; pointer-events: none;
+    background: rgb(var(--accent-rgb)); box-shadow: 0 0 14px 4px rgb(var(--accent-rgb) / 0.7); }
+  [data-globe-intro].intro-reveal:not(.intro-done) .photo-scan { animation: photo-scan 1.1s var(--ease-cyber) forwards; }
+  @keyframes photo-scan { 0% { opacity: 1; top: 0; } 90% { opacity: 1; } 100% { opacity: 0; top: 100%; } }
+  .g-tag { opacity: 0; transform: translateX(-8px); transition: opacity 0.4s, transform 0.4s var(--ease-cyber); border-left: 2px solid rgb(var(--accent-rgb)); padding-left: 6px; background: linear-gradient(90deg, rgb(var(--accent-rgb) / 0.15), transparent); }
+  .g-tag.is-on { opacity: 1; transform: none; }
+  .g-blink { animation: blink 0.8s steps(1, end) infinite; }
+  .g-dots::after { content: ''; animation: g-dots 1.2s steps(4, end) infinite; }
+  @keyframes g-dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+  .globe-hud { position: absolute; inset: 0; text-shadow: 0 0 6px rgb(var(--accent-rgb) / 0.7); }
+
   /* ---- Colour switcher ---- */
   .accent-swatch { width: 1.4rem; height: 1.4rem; border-radius: 9999px; background: var(--sw); box-shadow: 0 0 0 2px var(--color-ink-900), 0 0 0 3px transparent; transition: box-shadow 0.2s, transform 0.2s; }
   .accent-option:hover .accent-swatch { transform: scale(1.1); }
@@ -334,4 +352,6 @@
   .cursor { animation: none; }
   .js [data-reveal] { opacity: 1; transform: none; }
   .glitch::before, .glitch::after { display: none; }
+  .js [data-globe-intro] .globe-layer { display: none; }
+  .js [data-globe-intro] .photo-reveal { clip-path: none; }
 }

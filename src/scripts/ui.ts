@@ -6,6 +6,7 @@
  */
 import { initSound, play } from './sound';
 import { initAccent } from './accent';
+import { initGlobeIntro, stopGlobe } from './globe';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -148,5 +149,7 @@ function contactForm() {
 
 document.addEventListener('astro:page-load', () => {
   document.documentElement.classList.add('js');
-  initSound(); initAccent(); menu(); observe(); tilt(); contactForm();
+  initSound(); initAccent(); initGlobeIntro(); menu(); observe(); tilt(); contactForm();
 });
+
+document.addEventListener('astro:before-swap', stopGlobe);

@@ -4,13 +4,14 @@ import { Image } from 'astro:assets';
 import profile from '@/assets/profile.jpg';
 import profileMask from '@/assets/profile-accent-mask.png';
 import { site } from '@/data/site';
-interface Props { size?: 'lg' | 'md' | 'sm'; class?: string; caption?: boolean; code?: boolean; eager?: boolean; }
-const { size = 'lg', class: cls = '', caption = false, code = false, eager = false } = Astro.props;
+// `intro`: play the holographic globe intro before the photo appears (see src/scripts/globe.ts)
+interface Props { size?: 'lg' | 'md' | 'sm'; class?: string; caption?: boolean; code?: boolean; eager?: boolean; intro?: boolean; }
+const { size = 'lg', class: cls = '', caption = false, code = false, eager = false, intro = false } = Astro.props;
 const w = { lg: 'w-full max-w-[560px]', md: 'w-full max-w-[460px]', sm: 'w-40 sm:w-48' }[size];
 const small = size === 'sm';
 const oct = 'M29.3 0H70.7L100 29.3V70.7L70.7 100H29.3L0 70.7V29.3Z';
 ---
-<figure class:list={['hud-photo relative mx-auto', w, cls]}>
+<figure class:list={['hud-photo relative mx-auto', w, cls]} data-globe-intro={intro ? '' : undefined}>
   <div class="relative aspect-square">
     {!small && (
       <svg class="absolute -inset-[6%] size-[112%] text-neon/25" viewBox="0 0 100 100" aria-hidden="true">
@@ -27,10 +28,42 @@ const oct = 'M29.3 0H70.7L100 29.3V70.7L70.7 100H29.3L0 70.7V29.3Z';
         </g>
       )}
     </svg>
-    <div class="octagon absolute inset-[3.5%] bg-ink-700">
+    <div class="octagon absolute inset-[3.5%] bg-ink-950">
+      <div class="photo-reveal absolute inset-0 bg-ink-700">
       <Image src={profile} alt={`Portrait of ${site.name}`} widths={small ? [200, 400] : [460, 700, 1000]} sizes={small ? '192px' : '(max-width: 768px) 90vw, 560px'} class="size-full object-cover" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
       <div class="photo-tint" style={`mask-image:url(${profileMask.src});-webkit-mask-image:url(${profileMask.src});-webkit-mask-size:100% 100%`} aria-hidden="true"></div>
       <div class="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,rgb(0_0_0/.12)_0_1px,transparent_1px_3px)]"></div>
+      </div>
+      {intro && (
+        <>
+          <span class="photo-scan" aria-hidden="true"></span>
+          <div class="globe-layer absolute inset-0" aria-hidden="true">
+            <canvas class="absolute inset-0 size-full" data-globe-canvas></canvas>
+            <div class="globe-hud font-mono text-[9px] leading-snug text-neon sm:text-[11px]">
+              <div class="absolute left-[25%] top-[7%]">
+                <p>LAT <span data-g-lat>22.7196°N</span></p>
+                <p>LON <span data-g-lon>75.8577°E</span></p>
+              </div>
+              <div class="absolute right-[25%] top-[7%] text-right">
+                <p>NODES: <span data-g-nodes>147</span></p>
+                <p class="g-blink">● LIVE</p>
+              </div>
+              <div class="absolute left-[4%] top-[40%] space-y-1 font-display text-[10px] font-bold sm:text-xs">
+                <p class="g-tag" data-g-tag>INDIA</p>
+                <p class="g-tag" data-g-tag>REMOTE</p>
+                <p class="g-tag" data-g-tag>OPEN TO COLLABS ✓</p>
+              </div>
+              <div class="absolute right-[4%] top-[42%] w-[22%] text-right">
+                <p>SECURITY: <span data-g-sec>100</span>%</p>
+                <div class="mt-1 h-1 bg-neon/15"><div class="h-full w-0 bg-neon shadow-neon-sm" data-g-secbar></div></div>
+              </div>
+              <div class="absolute bottom-[7%] left-0 right-0 text-center font-display text-[10px] font-bold tracking-[0.25em] sm:text-xs">
+                <span data-g-status>SCANNING NETWORK</span><span class="g-dots"></span>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
     </div>
     {!small && (
       <>
