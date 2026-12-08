@@ -11,7 +11,7 @@ export const site = {
   tagline: 'Hack The Future',
   experience: '5+ Years Experience',
   location: 'Indore, India',
-  url: 'https://ravindrasinghmeyda.dev',
+  url: 'https://ravindra.aiviny.com',
   description:
     'Ravindra Singh Meyda — WordPress developer specializing in custom themes, plugin engineering, WooCommerce and secure, scalable solutions.',
   hud: { subject: 'ONLINE', status: 'ACTIVE', id: 'RSM-0421' },
