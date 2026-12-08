@@ -1,0 +1,15 @@
+---
+// "[ LABEL → ]" button. Renders <a> when href is given, otherwise <button>.
+interface Props { href?: string; type?: 'button' | 'submit'; class?: string; size?: 'md' | 'lg'; external?: boolean; }
+const { href, type = 'button', class: cls = '', size = 'md', external = false } = Astro.props;
+const classes = ['cyber-btn', size === 'lg' ? 'cyber-btn-lg' : '', cls];
+---
+{href ? (
+  <a href={href} class:list={classes} data-sound="click" {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+    <span aria-hidden="true">[</span><span><slot /></span><span aria-hidden="true">→ ]</span>
+  </a>
+) : (
+  <button type={type} class:list={classes} data-sound="click">
+    <span aria-hidden="true">[</span><span><slot /></span><span aria-hidden="true">→ ]</span>
+  </button>
+)}

@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import CyberPanel from './CyberPanel.astro';
+import Tag from './Tag.astro';
+import CyberButton from './CyberButton.astro';
+interface Props { project: CollectionEntry<'projects'>; compact?: boolean; }
+const { project, compact = false } = Astro.props;
+const p = project.data;
+---
+{compact ? (
+  <a href="/projects" class="block h-full" data-tilt data-sound="hover">
+    <CyberPanel padding="p-3" class="h-full">
+      <Image src={p.image} alt={p.imageAlt} widths={[400, 700]} sizes="(max-width: 768px) 90vw, 320px" class="aspect-[16/10] w-full rounded-sm object-cover" />
+      <h3 class="mt-3 font-sans text-xl normal-case text-fg">{p.title}</h3>
+      <p class="text-sm font-semibold text-fg-muted">{p.tags.slice(0, 2).join(' • ')}</p>
+    </CyberPanel>
+  </a>
+) : (
+  <article class="h-full" data-tilt data-sound="hover">
+    <CyberPanel padding="p-6 sm:p-8" class="h-full">
+      <h2 class="font-sans text-[2.1rem] leading-none text-neon text-glow sm:text-[2.4rem]">{p.title}</h2>
+      <p class="mt-1 text-xl font-semibold text-neon/90">{p.stack}</p>
+      <div class="mt-6 overflow-hidden rounded-md border border-ink-600">
+        <Image src={p.image} alt={p.imageAlt} widths={[400, 700, 1000]} sizes="(max-width: 1024px) 90vw, 440px" class="aspect-[16/9.5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+      </div>
+      <ul class="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
+        {p.tags.map((t) => <li><Tag label={t} /></li>)}
+      </ul>
+      <div class="mt-8 flex justify-center">
+        <CyberButton href={p.url ?? '/contact'} external={!!p.url}>View project<span class="sr-only">: {p.title}</span></CyberButton>
+      </div>
+    </CyberPanel>
+  </article>
+)}

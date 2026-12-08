@@ -8,7 +8,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "build:preview": "rm -rf preview/site && PREVIEW=1 astro build --outDir preview/site && node scripts/relink-preview.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

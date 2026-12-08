@@ -1,0 +1,19 @@
+---
+// Terminal window. Lines with data-type are typed out by the animation script (full text is in the HTML).
+interface Line { prompt?: string; text: string; output?: boolean; }
+interface Props { title?: string; meta?: string; lines: readonly Line[]; class?: string; }
+const { title = 'terminal — zsh', meta, lines, class: cls = '' } = Astro.props;
+---
+<div class:list={['terminal chamfer-sm relative border border-neon/50 bg-ink-950/80 shadow-neon-sm', cls]} data-terminal>
+  <div class="flex items-center justify-between border-b border-neon/25 px-4 py-2 font-mono text-sm text-fg-muted">
+    <span>{title}</span>{meta && <span>{meta}</span>}
+  </div>
+  <div class="space-y-1.5 px-4 py-4 font-mono text-[0.82rem] leading-relaxed sm:text-sm">
+    {lines.map((l) => (
+      <p class:list={[l.output ? 'text-neon' : 'text-fg']}>
+        {l.prompt && <span class:list={[l.output ? 'text-neon' : 'text-neon/90']}>{l.prompt} </span>}<span data-type>{l.text}</span>
+      </p>
+    ))}
+    <p aria-hidden="true"><span class="text-neon">$</span> <span class="cursor">▌</span></p>
+  </div>
+</div>

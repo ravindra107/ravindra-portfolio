@@ -1,0 +1,43 @@
+---
+import { nav, site } from '@/data/site';
+import Icon from './Icon.astro';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="relative z-40">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:bg-ink-900 focus:px-3 focus:py-2 focus:text-neon">Skip to content</a>
+  <nav class="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-5 sm:px-8 lg:px-12" aria-label="Main">
+    <a href="/" class="logo group relative inline-flex items-center px-3 py-1 font-display text-2xl font-bold tracking-tight text-fg sm:text-3xl" aria-label={`${site.logo} — home`}>
+      <span class="logo-br logo-br-l" aria-hidden="true"></span>
+      <span>RSM.dev<span class="text-neon">_</span><span class="text-neon">&lt;</span></span>
+      <span class="logo-br logo-br-r" aria-hidden="true"></span>
+    </a>
+    <ul class="hidden items-center gap-8 lg:flex xl:gap-11">
+      {nav.map((l) => (
+        <li><a href={l.href} class:list={['nav-link', isActive(l.href) && 'is-active']} aria-current={isActive(l.href) ? 'page' : undefined} data-sound="hover">{l.label}</a></li>
+      ))}
+      <li><slot name="sound" /></li>
+    </ul>
+    <button class="menu-btn inline-flex size-11 items-center justify-center border border-neon/50 text-neon lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+      <Icon name="menu" />
+    </button>
+  </nav>
+
+  <div id="mobile-menu" class="mobile-menu fixed inset-0 z-50 lg:hidden" hidden>
+    <div class="absolute inset-0 bg-ink-950/80 backdrop-blur-sm" data-menu-close></div>
+    <div class="menu-panel absolute right-0 top-0 flex h-full w-[min(88vw,360px)] flex-col border-l border-neon/50 bg-ink-900 shadow-neon">
+      <div class="flex items-center justify-between border-b border-neon/25 px-5 py-4 font-mono text-sm text-fg-muted">
+        <span>~/rsm.dev — nav</span>
+        <button class="inline-flex size-11 items-center justify-center text-neon" aria-label="Close menu" data-menu-close><Icon name="close" /></button>
+      </div>
+      <ul class="flex-1 space-y-1 px-5 py-6 font-mono">
+        {nav.map((l) => (
+          <li><a href={l.href} class:list={['block py-3 text-xl', isActive(l.href) ? 'text-neon text-glow' : 'text-fg hover:text-neon']} aria-current={isActive(l.href) ? 'page' : undefined}>
+            <span class="text-neon/70">$ cd</span> {l.label.toLowerCase()}{isActive(l.href) && <span class="cursor">_</span>}
+          </a></li>
+        ))}
+      </ul>
+      <p class="border-t border-neon/25 px-5 py-4 font-mono text-xs text-fg-subtle">status: <span class="text-neon">online</span> • {site.location}</p>
+    </div>
+  </div>
+</header>

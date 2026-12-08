@@ -1,0 +1,11 @@
+---
+// Letter-spaced footer ticker. Scrolls on narrow screens, static & centered on wide ones.
+interface Props { items: readonly string[]; }
+const line = Astro.props.items.join('  •  ');
+---
+<div class="ticker relative mt-16 border-t border-ink-600/80 py-6" aria-label={Astro.props.items.join(', ')}>
+  <div class="ticker-track flex w-max gap-12 md:mx-auto md:w-auto md:justify-center" aria-hidden="true">
+    <span class="ticker-text whitespace-pre">{line} <span class="inline-block size-2 rounded-full bg-neon align-middle shadow-neon animate-pulse-dot"></span></span>
+    <span class="ticker-text whitespace-pre md:hidden">{line} <span class="inline-block size-2 rounded-full bg-neon align-middle"></span></span>
+  </div>
+</div>

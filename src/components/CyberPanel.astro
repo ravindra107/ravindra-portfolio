@@ -1,0 +1,15 @@
+---
+// Chamfered neon frame: cut top-left & bottom-right corners, glowing outline, thick corner brackets.
+interface Props { class?: string; padding?: string; as?: string; reveal?: boolean; }
+const { class: cls = '', padding = 'p-6 sm:p-8', as: Tag = 'div', reveal = true } = Astro.props;
+---
+<Tag class:list={['cyber-panel group relative', cls]} data-reveal={reveal ? '' : undefined}>
+  <div class="panel-border pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="chamfer absolute inset-0 bg-neon/45"></div>
+    <div class="chamfer absolute inset-px bg-ink-800/95"></div>
+  </div>
+  <svg class="bracket pointer-events-none absolute -left-px -top-px" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M1.5 44V18.5L18.5 1.5H62" /></svg>
+  <svg class="bracket pointer-events-none absolute -bottom-px -right-px rotate-180" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M1.5 44V18.5L18.5 1.5H62" /></svg>
+  <span class="scanline pointer-events-none absolute inset-0 overflow-hidden chamfer" aria-hidden="true"></span>
+  <div class:list={['relative', padding]}><slot /></div>
+</Tag>

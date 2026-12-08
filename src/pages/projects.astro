@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeading from '@/components/PageHeading.astro';
+import HudPhoto from '@/components/HudPhoto.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import Ticker from '@/components/Ticker.astro';
+import { tickers } from '@/data/site';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Projects" description="Selected WordPress, WooCommerce and custom plugin projects by Ravindra Singh Meyda.">
+  <div class="flex items-start justify-between gap-8 pt-6">
+    <PageHeading text="My projects / Selected work" sub="A selection of recent builds — e-commerce, CMS, and custom plugin solutions — focused on performance, security, and scalability." />
+    <HudPhoto size="sm" caption class="hidden shrink-0 md:block" />
+  </div>
+  <div class="mt-12 grid gap-8 md:grid-cols-2 xl:grid-cols-3" data-stagger>
+    {projects.map((p) => <div data-reveal class="h-full"><ProjectCard project={p} /></div>)}
+  </div>
+  <Ticker items={tickers.projects} />
+</BaseLayout>

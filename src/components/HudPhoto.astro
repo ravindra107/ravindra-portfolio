@@ -1,0 +1,54 @@
+---
+// Octagon-framed photo with HUD decorations, rotating ring and pulsing status dots.
+import { Image } from 'astro:assets';
+import profile from '@/assets/profile.jpg';
+import { site } from '@/data/site';
+interface Props { size?: 'lg' | 'md' | 'sm'; class?: string; caption?: boolean; code?: boolean; eager?: boolean; }
+const { size = 'lg', class: cls = '', caption = false, code = false, eager = false } = Astro.props;
+const w = { lg: 'w-full max-w-[560px]', md: 'w-full max-w-[460px]', sm: 'w-40 sm:w-48' }[size];
+const small = size === 'sm';
+const oct = 'M29.3 0H70.7L100 29.3V70.7L70.7 100H29.3L0 70.7V29.3Z';
+---
+<figure class:list={['hud-photo relative mx-auto', w, cls]}>
+  <div class="relative aspect-square">
+    {!small && (
+      <svg class="absolute -inset-[6%] size-[112%] text-neon/25" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="animate-spin-slow [transform-box:fill-box] [transform-origin:center]" cx="50" cy="50" r="49" fill="none" stroke="currentColor" stroke-width=".35" stroke-dasharray="1 2.5 8 2.5" />
+      </svg>
+    )}
+    <!-- outer frame -->
+    <svg class="absolute inset-0 size-full overflow-visible" viewBox="0 0 100 100" aria-hidden="true">
+      <path d={oct} fill="none" stroke="#9dff4a" stroke-opacity=".35" stroke-width=".6" vector-effect="non-scaling-stroke" transform="translate(-3 -3) scale(1.06)" />
+      <path d={oct} class="hud-glow" fill="none" stroke="#9dff4a" stroke-width="3" vector-effect="non-scaling-stroke" />
+      {!small && (
+        <g stroke="#9dff4a" stroke-width="4" vector-effect="non-scaling-stroke" class="hud-glow">
+          <path d="M38 -1.6H62" /><path d="M38 101.6H62" /><path d="M-1.6 40V60" /><path d="M101.6 40V60" />
+        </g>
+      )}
+    </svg>
+    <div class="octagon absolute inset-[3.5%] bg-ink-700">
+      <Image src={profile} alt={`Portrait of ${site.name}`} widths={small ? [200, 400] : [460, 700, 1000]} sizes={small ? '192px' : '(max-width: 768px) 90vw, 560px'} class="size-full object-cover" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+      <div class="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,rgb(0_0_0/.12)_0_1px,transparent_1px_3px)]"></div>
+    </div>
+    {!small && (
+      <>
+        <div class="absolute right-[2%] top-[3%] flex items-start gap-1.5 font-display text-xs font-semibold leading-tight text-fg sm:text-sm" aria-hidden="true">
+          <span class="mt-1 size-2 rounded-full border border-neon p-px"><span class="block size-full rounded-full bg-neon animate-pulse-dot"></span></span>
+          <span>SUBJECT:<br />{site.hud.subject}</span>
+        </div>
+        <div class="absolute bottom-[3%] left-[1%] font-display text-xs font-semibold leading-snug text-neon sm:text-sm" aria-hidden="true">
+          SUBJECT: {site.hud.subject}<br />STATUS: {site.hud.status}<br />ID: {site.hud.id}
+        </div>
+        <div class="absolute bottom-[6%] right-[6%] flex gap-1" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map(() => <span class="h-3 w-1.5 -skew-x-12 bg-neon/60"></span>)}
+        </div>
+      </>
+    )}
+    {code && (
+      <div class="code-frag pointer-events-none absolute -left-[30%] top-[10%] hidden font-mono text-[10px] leading-relaxed text-neon/40 lg:block" aria-hidden="true">
+        STATUS: ACTIVE<br />SUBJECT: 0x7f<br />mov eax, 0x21<br />wp_enqueue();<br />&gt; SUBJECT_ID<br />D: RSM-0421
+      </div>
+    )}
+  </div>
+  {caption && <figcaption class="mt-2 text-center font-display text-sm font-semibold text-fg">{site.shortName.toUpperCase()} • <span class="text-neon">{site.hud.subject}</span></figcaption>}
+</figure>

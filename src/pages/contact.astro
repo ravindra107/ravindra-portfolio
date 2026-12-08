@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeading from '@/components/PageHeading.astro';
+import HudPhoto from '@/components/HudPhoto.astro';
+import CyberPanel from '@/components/CyberPanel.astro';
+import CyberButton from '@/components/CyberButton.astro';
+import Icon from '@/components/Icon.astro';
+import { site, links, projectTypes } from '@/data/site';
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const contacts = [
+  { icon: 'mail', label: links.email, href: `mailto:${links.email}` },
+  { icon: 'github', label: links.github.replace('https://', ''), href: links.github },
+  { icon: 'linkedin', label: links.linkedin.replace('https://www.', ''), href: links.linkedin },
+];
+---
+<BaseLayout title="Contact" description="Have a project in mind? Get in touch with Ravindra Singh Meyda for WordPress, WooCommerce and custom plugin work.">
+  <div class="pt-6">
+    <PageHeading text="Contact / Let's build something secure" sub="Have a project in mind? Let's discuss how we can build something fast, secure, and scalable together." />
+  </div>
+  <div class="mt-12 grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+    <div class="space-y-6">
+      <HudPhoto size="md" eager />
+      <p class="mx-auto max-w-[520px] rounded-md border border-neon/50 bg-ink-800/80 px-4 py-2 text-center font-display text-sm font-semibold uppercase text-fg sm:text-base" data-reveal>{site.availability}</p>
+      <CyberPanel padding="px-6 py-5" class="mx-auto max-w-[520px]">
+        <div class="flex items-center gap-5">
+          <Icon name="pin" class="size-10 text-neon" />
+          <div><p class="font-display text-lg font-semibold uppercase text-fg">Location</p><p class="text-2xl font-bold text-fg">{site.location}</p></div>
+        </div>
+      </CyberPanel>
+    </div>
+
+    <CyberPanel padding="p-6 sm:p-10">
+      <h2 class="text-4xl text-neon text-glow sm:text-5xl">Send a message</h2>
+      <form class="mt-6 space-y-4" novalidate data-contact-form data-key={key}>
+        <div>
+          <label for="name" class="mb-1 block text-xl font-bold text-fg">Name</label>
+          <input id="name" name="name" class="field" placeholder="Your name" autocomplete="name" required minlength="2" />
+        </div>
+        <div>
+          <label for="email" class="mb-1 block text-xl font-bold text-fg">Email</label>
+          <input id="email" name="email" type="email" class="field" placeholder="your@email.com" autocomplete="email" required />
+        </div>
+        <div>
+          <label for="project_type" class="mb-1 block text-xl font-bold text-fg">Project Type</label>
+          <select id="project_type" name="project_type" class="field" required>
+            <option value="" selected disabled>Select project type</option>
+            {projectTypes.map((t) => <option>{t}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="message" class="mb-1 block text-xl font-bold text-fg">Message</label>
+          <textarea id="message" name="message" rows="4" class="field resize-y" placeholder="Tell me about your project, goal, and timeline..." required minlength="10"></textarea>
+        </div>
+        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+        <div class="pt-3"><CyberButton type="submit" size="lg">Send message</CyberButton></div>
+        <p data-form-status role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <div class="mt-8 border-t border-ink-600 pt-8">
+        <ul class="mx-auto w-fit space-y-4">
+          {contacts.map((c) => (
+            <li><a href={c.href} class="flex items-center gap-4 text-lg font-semibold text-fg transition-colors hover:text-neon sm:text-xl" {...(c.icon !== 'mail' ? { target: '_blank', rel: 'noopener' } : {})} data-sound="hover">
+              <Icon name={c.icon} class="size-7 text-neon" />{c.label}
+            </a></li>
+          ))}
+        </ul>
+        <p class="mt-6 text-center font-semibold text-fg-muted">All messages are encrypted • Response within 24 hours</p>
+      </div>
+    </CyberPanel>
+  </div>
+</BaseLayout>

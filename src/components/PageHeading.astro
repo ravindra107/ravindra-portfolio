@@ -1,0 +1,11 @@
+---
+// Page title with neon glow + blinking cursor. data-scramble is picked up by the animation script.
+interface Props { text: string; sub?: string; class?: string; size?: 'page' | 'hero'; }
+const { text, sub, class: cls = '', size = 'page' } = Astro.props;
+---
+<header class:list={['max-w-5xl', cls]}>
+  <h1 class:list={['heading-neon font-display italic', size === 'hero' ? 'text-hero' : 'text-page']}>
+    <span data-scramble>{text}</span><span class="cursor" aria-hidden="true">_</span>
+  </h1>
+  {sub && <p class="mt-4 max-w-3xl text-lg font-semibold text-fg sm:text-xl">{sub}</p>}
+</header>

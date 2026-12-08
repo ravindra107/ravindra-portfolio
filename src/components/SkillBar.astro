@@ -1,0 +1,14 @@
+---
+// Bar width equals the percentage. data-bar animates it from 0 when it scrolls into view.
+interface Props { name: string; level: number; boxed?: boolean; }
+const { name, level, boxed = false } = Astro.props;
+---
+<div class:list={[boxed && 'rounded border border-ink-600 bg-ink-900/60 px-4 py-3']}>
+  <div class="flex items-baseline justify-between gap-4">
+    <span class:list={['font-semibold text-fg', boxed ? 'text-xl sm:text-2xl' : 'text-lg']}>{name}</span>
+    <span class:list={['font-display font-bold text-fg', boxed ? 'text-xl sm:text-2xl' : 'text-lg']}><span data-count={level}>{level}</span>%</span>
+  </div>
+  <div class="mt-2 h-2.5 overflow-hidden rounded-full border border-ink-600 bg-ink-700" role="progressbar" aria-label={name} aria-valuenow={level} aria-valuemin="0" aria-valuemax="100">
+    <div class="skill-fill h-full rounded-full bg-neon shadow-neon-sm" style={`--w:${level}%`} data-bar></div>
+  </div>
+</div>

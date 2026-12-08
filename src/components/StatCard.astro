@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import CyberPanel from './CyberPanel.astro';
+interface Props { value: number; suffix: string; label: string; icon: string; compact?: boolean; }
+const { value, suffix, label, icon, compact = false } = Astro.props;
+---
+<CyberPanel padding={compact ? 'px-3 py-4' : 'px-4 py-6'} class="text-center">
+  <Icon name={icon} class={compact ? 'mx-auto size-6 text-neon/80' : 'mx-auto size-11 text-neon'} />
+  <p class:list={['mt-2 font-display font-bold text-fg text-glow', compact ? 'text-3xl' : 'text-4xl sm:text-5xl']}>
+    <span data-count={value}>{value}</span>{suffix}
+  </p>
+  <p class:list={['font-semibold leading-tight', compact ? 'text-base text-fg-muted' : 'text-lg text-fg']}>{label}</p>
+</CyberPanel>

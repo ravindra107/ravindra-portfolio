@@ -10,6 +10,8 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  // PREVIEW=1 builds flat .html files (used for the hosted preview link).
+  build: { format: process.env.PREVIEW ? 'file' : 'directory' },
   image: {
     layout: 'constrained',
   },
