@@ -27,5 +27,8 @@
   },
   "devDependencies": {
     "@types/howler": "^2.2.13"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }
