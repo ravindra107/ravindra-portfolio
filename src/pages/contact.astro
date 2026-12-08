@@ -7,10 +7,11 @@ import CyberButton from '@/components/CyberButton.astro';
 import Icon from '@/components/Icon.astro';
 import { site, links, projectTypes } from '@/data/site';
 const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const contacts = [
   { icon: 'mail', label: links.email, href: `mailto:${links.email}` },
-  { icon: 'github', label: links.github.replace('https://', ''), href: links.github },
-  { icon: 'linkedin', label: links.linkedin.replace('https://www.', ''), href: links.linkedin },
+  { icon: 'github', label: display(links.github), href: links.github },
+  { icon: 'linkedin', label: display(links.linkedin), href: links.linkedin },
 ];
 ---
 <BaseLayout title="Contact" description="Have a project in mind? Get in touch with Ravindra Singh Meyda for WordPress, WooCommerce and custom plugin work.">

@@ -28,8 +28,8 @@ export const nav = [
 
 export const links = {
   email: 'hello@ravindrasinghmeyda.dev',
-  github: 'https://github.com/ravindra-sm',
-  linkedin: 'https://www.linkedin.com/in/ravindra-sm',
+  github: 'https://github.com/ravindra107/',
+  linkedin: 'https://www.linkedin.com/in/ravindra-singh-meyda/',
 } as const;
 
 export const stats = [
