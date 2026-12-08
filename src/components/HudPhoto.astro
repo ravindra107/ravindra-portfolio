@@ -2,6 +2,7 @@
 // Octagon-framed photo with HUD decorations, rotating ring and pulsing status dots.
 import { Image } from 'astro:assets';
 import profile from '@/assets/profile.jpg';
+import profileMask from '@/assets/profile-accent-mask.png';
 import { site } from '@/data/site';
 interface Props { size?: 'lg' | 'md' | 'sm'; class?: string; caption?: boolean; code?: boolean; eager?: boolean; }
 const { size = 'lg', class: cls = '', caption = false, code = false, eager = false } = Astro.props;
@@ -17,17 +18,18 @@ const oct = 'M29.3 0H70.7L100 29.3V70.7L70.7 100H29.3L0 70.7V29.3Z';
       </svg>
     )}
     <!-- outer frame -->
-    <svg class="absolute inset-0 size-full overflow-visible" viewBox="0 0 100 100" aria-hidden="true">
-      <path d={oct} fill="none" stroke="#9dff4a" stroke-opacity=".35" stroke-width=".6" vector-effect="non-scaling-stroke" transform="translate(-3 -3) scale(1.06)" />
-      <path d={oct} class="hud-glow" fill="none" stroke="#9dff4a" stroke-width="3" vector-effect="non-scaling-stroke" />
+    <svg class="absolute inset-0 size-full overflow-visible text-neon" viewBox="0 0 100 100" aria-hidden="true">
+      <path d={oct} fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width=".6" vector-effect="non-scaling-stroke" transform="translate(-3 -3) scale(1.06)" />
+      <path d={oct} class="hud-glow" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" />
       {!small && (
-        <g stroke="#9dff4a" stroke-width="4" vector-effect="non-scaling-stroke" class="hud-glow">
+        <g stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke" class="hud-glow">
           <path d="M38 -1.6H62" /><path d="M38 101.6H62" /><path d="M-1.6 40V60" /><path d="M101.6 40V60" />
         </g>
       )}
     </svg>
     <div class="octagon absolute inset-[3.5%] bg-ink-700">
       <Image src={profile} alt={`Portrait of ${site.name}`} widths={small ? [200, 400] : [460, 700, 1000]} sizes={small ? '192px' : '(max-width: 768px) 90vw, 560px'} class="size-full object-cover" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+      <div class="photo-tint" style={`mask-image:url(${profileMask.src});-webkit-mask-image:url(${profileMask.src});-webkit-mask-size:100% 100%`} aria-hidden="true"></div>
       <div class="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,rgb(0_0_0/.12)_0_1px,transparent_1px_3px)]"></div>
     </div>
     {!small && (

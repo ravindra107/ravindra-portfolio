@@ -26,6 +26,17 @@ export const nav = [
   { label: 'Contact', href: '/contact' },
 ] as const;
 
+/** Colour switcher options. `id` must match a [data-accent] block in src/styles/global.css. */
+export const accents = [
+  { id: 'green', name: 'Neon Green', swatch: '#9dff4a' },
+  { id: 'cyan', name: 'Cyber Cyan', swatch: '#2be4ff' },
+  { id: 'pink', name: 'Synth Pink', swatch: '#ff48b0' },
+  { id: 'violet', name: 'Electric Violet', swatch: '#b282ff' },
+  { id: 'amber', name: 'Amber', swatch: '#ffb829' },
+  { id: 'red', name: 'Red Alert', swatch: '#ff5262' },
+] as const;
+export const defaultAccent = 'green';
+
 export const links = {
   email: 'hello@ravindrasinghmeyda.dev',
   github: 'https://github.com/ravindra107/',

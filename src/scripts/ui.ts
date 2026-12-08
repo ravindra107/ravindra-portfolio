@@ -5,6 +5,7 @@
  * Step 4 will move the heavier motion to GSAP/Lenis and add sound.
  */
 import { initSound, play } from './sound';
+import { initAccent } from './accent';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -147,5 +148,5 @@ function contactForm() {
 
 document.addEventListener('astro:page-load', () => {
   document.documentElement.classList.add('js');
-  initSound(); menu(); observe(); tilt(); contactForm();
+  initSound(); initAccent(); menu(); observe(); tilt(); contactForm();
 });

@@ -2,6 +2,7 @@
 import { nav, site } from '@/data/site';
 import Icon from './Icon.astro';
 import SoundToggle from './SoundToggle.astro';
+import ColorSwitcher from './ColorSwitcher.astro';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
@@ -17,7 +18,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       {nav.map((l) => (
         <li><a href={l.href} class:list={['nav-link', isActive(l.href) && 'is-active']} aria-current={isActive(l.href) ? 'page' : undefined} data-sound="hover">{l.label}</a></li>
       ))}
-      <li class="border-l border-ink-600 pl-6"><SoundToggle /></li>
+      <li class="flex items-center gap-5 border-l border-ink-600 pl-6"><ColorSwitcher /><SoundToggle /></li>
     </ul>
     <div class="flex items-center gap-3 lg:hidden">
     <SoundToggle compact class="size-11 justify-center border border-neon/30" />
@@ -41,6 +42,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           </a></li>
         ))}
       </ul>
+      <div class="border-t border-neon/25 px-5 py-4"><ColorSwitcher inline /></div>
       <div class="border-t border-neon/25 px-5 py-4"><SoundToggle /></div>
       <p class="border-t border-neon/25 px-5 py-4 font-mono text-xs text-fg-subtle">status: <span class="text-neon">online</span> • {site.location}</p>
     </div>

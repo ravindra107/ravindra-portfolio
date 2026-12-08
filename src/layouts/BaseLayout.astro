@@ -32,7 +32,17 @@ const personLd = {
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
-    <script is:inline>document.documentElement.classList.add('js');document.addEventListener('astro:after-swap',()=>document.documentElement.classList.add('js'));</script>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var apply = function () {
+          root.classList.add('js');
+          try { var a = localStorage.getItem('rsm-accent'); if (a) root.dataset.accent = a; } catch (e) {}
+        };
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+      })();
+    </script>
     <ClientRouter />
   </head>
   <body class="relative overflow-x-hidden">

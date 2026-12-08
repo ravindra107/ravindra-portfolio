@@ -9,7 +9,7 @@ for (const f of walk(dir)) {
   if (f.endsWith('.html')) {
     let s = fs.readFileSync(f, 'utf8');
     s = s.replace(/(href|src|srcset)="\/_astro\//g, '$1="_astro/').replace(/, \/_astro\//g, ', _astro/');
-    s = s.replace(/href="\/favicon.svg"/g, 'href="favicon.svg"').replace('content="/sounds/"', 'content="sounds/"');
+    s = s.replace(/href="\/favicon.svg"/g, 'href="favicon.svg"').replace('content="/sounds/"', 'content="sounds/"').replace(/url\(\/_astro\//g, 'url(_astro/');
     s = s.replace(/href="\/"/g, 'href="index.html"');
     for (const p of pages) s = s.replace(new RegExp(`href="/${p}"`, 'g'), `href="${p}.html"`);
     s = s.replace(/import\("\/_astro\//g, 'import("./_astro/').replace(/from"\/_astro\//g, 'from"./_astro/');

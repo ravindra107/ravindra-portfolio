@@ -1,0 +1,25 @@
+---
+// Accent colour switcher. `inline` shows the swatches directly (mobile menu); otherwise a popover.
+// Behaviour lives in src/scripts/accent.ts; options come from `accents` in src/data/site.ts.
+import { accents } from '@/data/site';
+interface Props { inline?: boolean; class?: string; }
+const { inline = false, class: cls = '' } = Astro.props;
+const options = accents.map((a) => (
+  `<button type="button" role="menuitemradio" class="accent-option flex items-center gap-3 rounded px-2 py-1.5 text-left font-mono text-sm text-fg hover:bg-ink-700" aria-checked="false" data-accent-set="${a.id}">` +
+  `<span class="accent-swatch shrink-0" style="--sw:${a.swatch}"></span><span>${a.name}</span></button>`
+)).join('');
+---
+{inline ? (
+  <div class:list={['font-mono text-sm', cls]}>
+    <p class="mb-2 text-fg-muted">color:</p>
+    <div class="grid grid-cols-2 gap-1" role="menu" aria-label="Accent colour" set:html={options} />
+  </div>
+) : (
+  <div class:list={['relative', cls]} data-accent-menu>
+    <button type="button" class="inline-flex items-center gap-2 font-mono text-sm text-fg-muted transition-colors hover:text-neon" aria-haspopup="menu" aria-expanded="false" aria-label="Change accent colour" data-accent-trigger>
+      <span class="size-3.5 rounded-full bg-neon shadow-neon-sm" aria-hidden="true"></span>
+      <span>COLOR</span>
+    </button>
+    <div class="absolute right-0 top-full z-50 mt-3 w-52 border border-neon/50 bg-ink-900/95 p-2 shadow-neon backdrop-blur" role="menu" aria-label="Accent colour" hidden data-accent-panel set:html={options} />
+  </div>
+)}
