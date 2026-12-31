@@ -1,5 +1,5 @@
 # Publishes this website each time your branch changes, and when you press "Run workflow".
-# The key is read from the repository secret named SITE_KEY. Never write the key in this file.
+# The key is read from the repository secret named SITE_KEY_SHD. Never write the key in this file.
 name: Publish site
 
 on:
@@ -37,11 +37,11 @@ jobs:
 
       - name: Publish, and wait until it is live
         env:
-          SITE_KEY: ${{ secrets.SITE_KEY }}
-          PUBLISH_URL: https://app.airpanel.net/api/v1/sites/st_3uw7ge37yglik7m5/deployments
+          SITE_KEY: ${{ secrets.SITE_KEY_SHD }}
+          PUBLISH_URL: https://app.airpanel.net/api/v1/sites/st_lbymshz2suujcb3q/deployments
         run: |
           SITE_KEY=$(printf '%s' "$SITE_KEY" | tr -d '\r\n ')
-          if [ -z "$SITE_KEY" ]; then echo "Add the site key to this repository as a secret named SITE_KEY."; exit 1; fi
+          if [ -z "$SITE_KEY" ]; then echo "Add the site key to this repository as a secret named SITE_KEY_SHD."; exit 1; fi
           said() { printf '%s' "$1" | jq -r "$2" 2>/dev/null || printf '%s' "$1"; }
           sent=$(curl -sS --fail-with-body -X POST "$PUBLISH_URL" \
             -H "Authorization: Bearer $SITE_KEY" -H "Content-Type: application/gzip" \
