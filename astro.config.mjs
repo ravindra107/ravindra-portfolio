@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // Change `site` to your production domain before deploying (used for sitemap, canonical URLs and OG tags).
 export default defineConfig({
-  site: 'https://ravindra.aiviny.com',
+  site: 'https://ravindra.seahawkdirect.com',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
